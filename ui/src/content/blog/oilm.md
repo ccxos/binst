@@ -12,3 +12,4 @@ draft: false
 
 - نقطة أولى
 - نقطة ثانية
+![was](/blog/chainsaw-man-reze-arc/cover.jpg)
