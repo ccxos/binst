@@ -31,8 +31,8 @@ export const links: Links = {
 };
 
 export const CHESS_CONFIG = {
-  username: "0xMorax",
-  profileUrl: "https://www.chess.com/member/0xMorax",
+  username: "oil-point73",
+  profileUrl: "https://www.chess.com/member/oil-point73",
 };
 
 export const NEKOWEB_CONFIG = {
@@ -40,10 +40,6 @@ export const NEKOWEB_CONFIG = {
   followFrameUrl: "https://nekoweb.org/frame/follow",
 };
 
-export const API_URL = import.meta.env.PROD
-  ? "https://api.morax.dev"
-  : "http://localhost:4000";
+export const API_URL = "/api";
 
-export const DASHBOARD_URL = import.meta.env.PROD
-  ? "https://dash.morax.dev"
-  : "http://localhost:3001";
+export const DASHBOARD_URL = "";
