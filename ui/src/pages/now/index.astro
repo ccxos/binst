@@ -5,9 +5,9 @@ import IraqClock from "@/components/reusable/IraqClock.astro";
 import { CHESS_CONFIG } from "@/config";
 import { nowMeta, shelfItems, type ShelfCategory } from "@/data/now";
 
-const siteURL = Astro.site ?? new URL("https://morax.dev");
+const siteURL = Astro.site ?? new URL("https://binst.top");
 const description =
-    "What Morax is currently focused on, studying, watching, listening to, and building.";
+    "What Oil is currently focused on : studying, watching, listening to, building.";
 const updatedLabel = new Intl.DateTimeFormat("en", {
     dateStyle: "long",
     timeZone: "UTC",
@@ -19,6 +19,7 @@ const categories: { id: "all" | ShelfCategory; label: string }[] = [
     { id: "movies", label: "Movies" },
     { id: "music", label: "Music" },
     { id: "tech", label: "Tech" },
+    { id: "sitcom", label: "Sitcom" },
 ];
 
 const countFor = (id: "all" | ShelfCategory) =>
@@ -29,14 +30,14 @@ const countFor = (id: "all" | ShelfCategory) =>
 const nowJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Now | Morax",
+    name: "Now | Oil",
     url: new URL("/now/", siteURL).toString(),
     description,
     dateModified: nowMeta.updated,
 };
 ---
 
-<Base title="Now | Morax" description={description} jsonLd={nowJsonLd}>
+<Base title="Now | Oil" description={description} jsonLd={nowJsonLd}>
     <div class="now-page">
         <header class="section-bar">
             <div class="section-bar-label">Now</div>
