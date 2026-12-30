@@ -1,6 +1,6 @@
 ### Emotional Consequences of Broadcast Television
 
-![cvr](https://static.wikia.nocookie.net/community-sitcom/images/f/fb/6x13_Main_photo.jpg/revision/latest?cb=20150528070045)
+![community](/blog/community/cover.jpg)
 
 Most sitcom finales are lying to you a little bit.
 
@@ -166,7 +166,7 @@ Think about how huge that is. For six entire years, Abed was the guy hiding insi
 
 If you take one paragraph out of *Emotional Consequences of Broadcast Television* and tape it to your wall for the rest of your life, it is Abed's bar monologue right after Frankie's failed pitch.
 
-![abed]()
+![abed](/blog/community/abed_ph.jpg)
 
 > "There is skill to it. More importantly, it has to be joyful, effortless, fun. TV defeats its own purpose when pushing an agenda, or trying to defeat other TV, or being proud or ashamed of itself for existing. It's TV. It's comfort. It's a friend you've known so well and for so long, you just let it be with you. It needs to be okay for it to have a bad day, or phone in a day. It needs to be okay for it to get on a boat with LeVar Burton and never come back. Because eventually, it all will."
 
