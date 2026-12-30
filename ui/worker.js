@@ -1,7 +1,5 @@
-// Guestbook backend: stores notes in D1 and sends them to your Telegram.
 const json = (body, status = 200) => Response.json(body, { status });
 
-// Escape HTML, and break "---" so visitors can't fake an owner reply.
 const clean = (text) =>
   text
     .replace(/&/g, "&amp;")
