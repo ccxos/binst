@@ -124,14 +124,14 @@ export const SOCIAL_LINKS: IdentityLink[] = [
   },
   {
     label: "GitHub",
-    handle: "@DrMorax",
-    href: "https://github.com/DrMorax",
+    handle: "@ccxos",
+    href: "https://github.com/ccxos",
     relMe: true,
   },
   {
     label: "Email",
-    handle: "drmorax@proton.me",
-    href: "mailto:drmorax@proton.me",
+    handle: "euueo@proton.me",
+    href: "mailto:euueo@proton.me",
     relMe: true,
   },
 ];
