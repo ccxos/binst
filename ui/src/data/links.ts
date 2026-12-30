@@ -99,21 +99,21 @@ export interface LinkCategory {
 }
 
 export const linksMeta = {
-  updated: "2026-12-20",
+  updated: "2026-12-30",
   summary:
     "Webrings, neighbors, tools, security references, and corners of the small web worth bookmarking.",
   credit: "Much of this directory was originally curated by sizeof(cat).",
 };
 
 export const SITE_BUTTON: SiteButtonConfig = {
-  src: "/webring/morax-88x31.gif",
-  canonicalUrl: "https://morax.dev/",
-  canonicalSrc: "https://morax.dev/webring/morax-88x31.gif",
+  src: "/webring/oil-88x31.gif",
+  canonicalUrl: "https://binst.top/",
+  canonicalSrc: "https://binst.top/webring/oil-88x31.gif",
   alt: "Morax",
   width: 88,
   height: 31,
   snippet:
-    '<a href="https://morax.dev/"><img src="https://morax.dev/webring/morax-88x31.gif" alt="Morax" width="88" height="31"></a>',
+    '<a href="https://binst.top/"><img src="https://binst.top/webring/oil-88x31.gif" alt="Oil" width="88" height="31"></a>',
 };
 
 export const SOCIAL_LINKS: IdentityLink[] = [
