@@ -8,10 +8,4 @@ draft: false
 
 ![Beau Is Afraid](/blog/beau/cover.jpg)
 
-## The story
-
-Directed by Ari Aster (2023). Joaquin Phoenix plays Beau, a deeply anxious man whose trip to visit his mother turns into a long, strange nightmare.
-
-## My thoughts
-
-Weird, uncomfortable, and darkly funny. It won't be for everyone, but it's hard to forget.
+**Asks the question: what if all your irrational worries were completely justified? A grand, delirious shaggy-dog odyssey of shame. The evil sibling of EVERYTHING EVERYWHERE ALL AT ONCE, which means it's way more relatable and everyone will hate it. A+ experience, no notes.**
