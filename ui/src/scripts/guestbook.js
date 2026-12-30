@@ -135,7 +135,7 @@ async function loadNotes(url, list) {
 
           const replyAuthor = document.createElement("span");
           replyAuthor.className = "message-reply-author";
-          replyAuthor.textContent = "Morax";
+          replyAuthor.textContent = "Oil";
 
           replyHeader.append(replyAuthor);
 
