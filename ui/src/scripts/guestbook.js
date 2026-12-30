@@ -128,7 +128,7 @@ async function loadNotes(url, list) {
         if (reply) {
           const replyEl = document.createElement("aside");
           replyEl.className = "message-reply";
-          replyEl.setAttribute("aria-label", "Reply from Morax");
+          replyEl.setAttribute("aria-label", "Reply from Oil");
 
           const replyHeader = document.createElement("header");
           replyHeader.className = "message-reply-header";
