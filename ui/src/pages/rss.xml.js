@@ -13,7 +13,7 @@ export async function GET({ site }) {
       normalizeDate(b.data.date).localeCompare(normalizeDate(a.data.date)),
     );
   return rss({
-    title: 'Morax',
+    title: 'Oil',
     description:
       "A personal stash of tech notes, security experiments, and things I don't want to forget.",
     site,
