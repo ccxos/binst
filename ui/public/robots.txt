@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://morax.dev/sitemap-index.xml
+Sitemap: https://binst.top/sitemap-index.xml
 
