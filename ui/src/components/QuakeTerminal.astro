@@ -33,14 +33,14 @@ const publishedPosts = allPosts
     class="quake-terminal"
     role="dialog"
     aria-modal="true"
-    aria-label="Morax interactive terminal"
+    aria-label="Oil interactive terminal"
     data-terminal-posts={JSON.stringify(publishedPosts)}
     hidden
 >
     <header class="quake-bar">
         <div class="quake-title">
             <span class="quake-dot" aria-hidden="true"></span>
-            <span class="quake-host">morax-sh</span>
+            <span class="quake-host">oil-sh</span>
             <span class="quake-path" data-term-cwd>
                 ~
             </span>
@@ -70,7 +70,7 @@ const publishedPosts = allPosts
     <form class="quake-form" data-term-form autocomplete="off">
         <label class="quake-prompt" for="quake-input">
             <span class="prompt-user">visitor</span>@
-            <span class="prompt-host">morax</span>:
+            <span class="prompt-host">oil</span>:
             <span class="prompt-dir" data-term-prompt-dir>
                 ~
             </span>
@@ -101,7 +101,7 @@ const publishedPosts = allPosts
     <div class="panic-inner">
         <p id="kernel-panic-title" class="panic-banner">
             [ 0.000000 ] KERNEL PANIC - not syncing: Attempted to kill
-            morax.dev!
+            binst.top!
         </p>
         <pre class="panic-trace" data-panic-trace></pre>
         <button type="button" class="panic-reboot" data-panic-reboot>
