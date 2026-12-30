@@ -7,7 +7,7 @@ import { publicImagesIntegration } from "./src/utils/responsive-image.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://morax.dev",
+  site: "https://binst.top",
   build: {
     inlineStylesheets: "always",
   },
