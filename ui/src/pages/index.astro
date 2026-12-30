@@ -33,20 +33,20 @@ const leadCover = posts[0]
 const coverSizes =
     "(max-width: 56rem) calc(100vw - 2rem), (max-width: 74rem) 37vw, 416px";
 
-const siteURL = Astro.site ?? new URL("https://morax.dev");
+const siteURL = Astro.site ?? new URL("https://binst.top");
 const description =
     "A personal stash of tech notes, security experiments, and things I don't want to forget.";
 const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Morax",
+    name: "Oil",
     url: siteURL.toString(),
     description,
 };
 ---
 
 <Base
-    title="Morax - Tech Notes & Security Experiments"
+    title="Oil - Tech Notes & Security Experiments"
     description={description}
     preloadLcpImage={
         leadCover
@@ -62,7 +62,7 @@ const websiteJsonLd = {
     <section class="home-masthead" aria-labelledby="home-title">
         <div class="home-intro">
             <h1 id="home-title">
-                Morax
+                Oil
                 <span class="home-cursor" aria-hidden="true">
                     _
                 </span>
