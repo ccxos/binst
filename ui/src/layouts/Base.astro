@@ -27,7 +27,7 @@ interface Props {
 }
 
 const {
-    title = "Morax",
+    title = "Oil",
     description = "A personal stash of tech notes, security experiments, and things I don't want to forget.",
     image,
     preloadLcpImage,
@@ -39,7 +39,7 @@ const {
     jsonLd,
 } = Astro.props;
 
-const siteURL = Astro.site ?? new URL("https://morax.dev");
+const siteURL = Astro.site ?? new URL("https://binst.top");
 const canonicalURL = new URL(canonical ?? Astro.url.pathname, siteURL);
 
 const defaultImage = "/fallback-cover.jpg";
@@ -72,7 +72,7 @@ const relMeLinks = getRelMeLinks();
         <link
             rel="alternate"
             type="application/rss+xml"
-            title="Morax"
+            title="Oil"
             href="/rss.xml"
         />
         <link rel="canonical" href={canonicalURL} />
@@ -81,7 +81,7 @@ const relMeLinks = getRelMeLinks();
         <meta name="description" content={description} />
         {noindex && <meta name="robots" content="noindex, follow" />}
 
-        <meta property="og:site_name" content="Morax" />
+        <meta property="og:site_name" content="Oil" />
         <meta property="og:url" content={canonicalURL} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
