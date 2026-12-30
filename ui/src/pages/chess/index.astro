@@ -3,19 +3,19 @@ import Base from "@/layouts/Base.astro";
 import PageSpread from "@/components/PageSpread.astro";
 import { CHESS_CONFIG } from "@/config";
 
-const siteURL = Astro.site ?? new URL("https://morax.dev");
+const siteURL = Astro.site ?? new URL("https://binst.top");
 const description = `Live Chess.com stats, ratings, rating trends, openings, and recent games for ${CHESS_CONFIG.username}.`;
 
 const chessJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Chess | Morax",
+    name: "Chess | Oil",
     url: new URL("/chess/", siteURL).toString(),
     description,
 };
 ---
 
-<Base title="Chess | Morax" description={description} jsonLd={chessJsonLd}>
+<Base title="Chess | Oil" description={description} jsonLd={chessJsonLd}>
     <div class="chess-page" data-chess-page>
         <header class="section-bar chess-topbar">
             <div class="section-bar-label">
