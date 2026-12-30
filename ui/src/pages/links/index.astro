@@ -17,7 +17,7 @@ import {
     type LinkItem,
 } from "@/data/links";
 
-const siteURL = Astro.site ?? new URL("https://morax.dev");
+const siteURL = Astro.site ?? new URL("https://binst.top");
 const description = linksMeta.summary;
 const totalLinks = countAllLinks(LINK_CATEGORIES);
 const categoryCount = LINK_CATEGORIES.length;
@@ -68,14 +68,14 @@ const buildSearchText = (item: LinkItem) =>
 const linksJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Links | Morax",
+    name: "Links | Oil",
     url: new URL("/links/", siteURL).toString(),
     description,
     dateModified: linksMeta.updated,
 };
 ---
 
-<Base title="Links | Morax" description={description} jsonLd={linksJsonLd}>
+<Base title="Links | Oil" description={description} jsonLd={linksJsonLd}>
     <div class="links-page" data-links-page>
         <header class="section-bar">
             <div class="section-bar-label">Links</div>
