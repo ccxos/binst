@@ -1,6 +1,6 @@
-import { API_URL, CHESS_CONFIG } from "../config.ts";
+import { CHESS_CONFIG } from "../config.ts";
 
-const CLIENT_CACHE_KEY = "morax-chess-cache-v1";
+const CLIENT_CACHE_KEY = "binst-chess-cache-v1";
 const CLIENT_CACHE_TTL_MS = 2 * 60 * 1000;
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -50,27 +50,190 @@ function writeCachedData(data) {
   }
 }
 
+// Reads Chess.com's public API directly (no backend needed).
+const CHESS_API = "https://api.chess.com/pub/player";
+const DRAW_RESULTS = ["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"];
+
+async function getJson(url, signal) {
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+const toResult = (code) =>
+  code === "win" ? "win" : DRAW_RESULTS.includes(code) ? "draw" : "loss";
+
+const winRate = (win, total) => (total ? Math.round((win / total) * 1000) / 10 : 0);
+
+function emptyRecord() {
+  return { games: 0, win: 0, draw: 0, loss: 0, win_rate: 0 };
+}
+
+function addResult(record, result) {
+  record.games += 1;
+  record[result] += 1;
+  record.win_rate = winRate(record.win, record.games);
+}
+
+function toGame(raw, username) {
+  const color = raw.white.username.toLowerCase() === username ? "white" : "black";
+  const me = raw[color];
+  const opponent = raw[color === "white" ? "black" : "white"];
+  const result = toResult(me.result);
+  const pgn = raw.pgn || "";
+  const tag = (name) => pgn.match(new RegExp(`\\[${name} "([^"]*)"\\]`))?.[1] || "";
+  const moveNumbers = pgn.split("\n\n")[1]?.match(/\d+(?=\.)/g);
+  // For a win, the reason is stored on the opponent's side.
+  const reason = result === "win" ? opponent.result : me.result;
+  return {
+    result,
+    reason,
+    color,
+    termination: reason,
+    opponent: opponent.username,
+    opponent_rating: opponent.rating,
+    player_rating: me.rating,
+    time_class: raw.time_class,
+    time_control: raw.time_control,
+    moves: moveNumbers ? Number(moveNumbers.at(-1)) : 0,
+    accuracy: raw.accuracies?.[color] ?? null,
+    rated: raw.rated,
+    eco_code: tag("ECO"),
+    opening: decodeURIComponent(tag("ECOUrl").split("/openings/")[1] || "").replaceAll("-", " "),
+    url: raw.url,
+    end_time: raw.end_time,
+  };
+}
+
+async function fetchRecentGames(base, username, signal) {
+  const { archives = [] } = await getJson(`${base}/games/archives`, signal);
+  const games = [];
+  // Newest months first, one request at a time to respect rate limits.
+  for (const url of archives.slice(-3).reverse()) {
+    const month = await getJson(url, signal);
+    const list = (month.games || []).filter((g) => g.rules === "chess");
+    games.push(...list.reverse().map((g) => toGame(g, username)));
+    if (games.length >= 50) break;
+  }
+  return games.slice(0, 50);
+}
+
+function buildAnalytics(games) {
+  const by_color = { white: emptyRecord(), black: emptyRecord() };
+  const openings = new Map();
+  const terminations = {
+    win_by_checkmate: 0, win_by_resignation: 0, win_by_timeout: 0,
+    loss_by_checkmate: 0, loss_by_resignation: 0, loss_by_timeout: 0, draws: 0,
+  };
+  const kinds = { checkmated: "checkmate", resigned: "resignation", timeout: "timeout" };
+  const rating_history = {};
+  const accuracies = [];
+
+  for (const g of games) {
+    addResult(by_color[g.color], g.result);
+    if (g.opening) {
+      const op = openings.get(g.opening) || { name: g.opening, eco_code: g.eco_code, ...emptyRecord() };
+      addResult(op, g.result);
+      openings.set(g.opening, op);
+    }
+    if (g.result === "draw") terminations.draws += 1;
+    else if (kinds[g.reason]) terminations[`${g.result}_by_${kinds[g.reason]}`] += 1;
+    if (g.rated) {
+      (rating_history[g.time_class] ||= []).unshift({
+        rating: g.player_rating, result: g.result, end_time: g.end_time,
+      });
+    }
+    if (g.accuracy != null) accuracies.push(g.accuracy);
+  }
+
+  let streak = 0;
+  while (streak < games.length && games[streak].result === games[0].result) streak += 1;
+
+  return {
+    by_color,
+    terminations,
+    rating_history,
+    sample_size: games.length,
+    top_openings: [...openings.values()].sort((a, b) => b.games - a.games).slice(0, 5),
+    current_streak: streak ? { type: games[0].result, count: streak } : null,
+    form: games.slice(0, 10).map((g) => ({
+      result: g.result[0].toUpperCase(),
+      url: g.url,
+      opponent: g.opponent,
+      time_class: g.time_class,
+      end_time: g.end_time,
+    })),
+    accuracy_games: accuracies.length,
+    avg_accuracy: accuracies.length
+      ? accuracies.reduce((a, b) => a + b, 0) / accuracies.length
+      : null,
+  };
+}
+
+function buildStats(raw) {
+  const stats = {};
+  const summary = { total_games: 0, total_win: 0, total_draw: 0, total_loss: 0 };
+  for (const mode of MODE_ORDER) {
+    const source = raw[mode === "daily960" ? "chess960_daily" : `chess_${mode}`];
+    if (!source) continue;
+    const { win = 0, draw = 0, loss = 0, timeout_percent = 0 } = source.record || {};
+    const total = win + draw + loss;
+    const rating = source.last?.rating;
+    const best = source.best?.rating;
+    stats[mode] = {
+      rating, rd: source.last?.rd, last_date: source.last?.date,
+      best_rating: best, best_date: source.best?.date, best_game: source.best?.game,
+      win, draw, loss, total, timeout_percent, win_rate: winRate(win, total),
+    };
+    summary.total_games += total;
+    summary.total_win += win;
+    summary.total_draw += draw;
+    summary.total_loss += loss;
+    if (rating > (summary.highest_rating || 0)) {
+      summary.highest_rating = rating;
+      summary.highest_mode = mode;
+    }
+    if (best > (summary.best_ever_rating || 0)) {
+      summary.best_ever_rating = best;
+      summary.best_ever_mode = mode;
+    }
+  }
+  summary.win_rate = winRate(summary.total_win, summary.total_games);
+
+  stats.tactics = {
+    highest_rating: raw.tactics?.highest?.rating, highest_date: raw.tactics?.highest?.date,
+    lowest_rating: raw.tactics?.lowest?.rating, lowest_date: raw.tactics?.lowest?.date,
+  };
+  stats.puzzle_rush = {
+    best_score: raw.puzzle_rush?.best?.score, best_attempts: raw.puzzle_rush?.best?.total_attempts,
+    daily_score: raw.puzzle_rush?.daily?.score, daily_attempts: raw.puzzle_rush?.daily?.total_attempts,
+  };
+  stats.fide = raw.fide || null;
+  return { stats, summary };
+}
+
 export async function fetchChessData({ force = false, signal } = {}) {
   if (!force) {
     const cached = readCachedData();
     if (cached) return cached;
   }
 
-  const res = await fetch(`${API_URL}/chess`, {
-    method: "GET",
-    headers: { Accept: "application/json" },
-    signal,
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
-  }
-  const payload = await res.json();
-  if (!payload?.success || !payload.data) {
-    throw new Error(payload?.message || "Invalid response from API");
-  }
+  const username = CHESS_CONFIG.username.toLowerCase();
+  const base = `${CHESS_API}/${encodeURIComponent(username)}`;
+  const profile = await getJson(base, signal);
+  const rawStats = await getJson(`${base}/stats`, signal);
+  const recent_games = await fetchRecentGames(base, username, signal);
 
-  writeCachedData(payload.data);
-  return payload.data;
+  const data = {
+    profile: { ...profile, country_code: profile.country?.split("/").pop() },
+    ...buildStats(rawStats),
+    analytics: buildAnalytics(recent_games),
+    recent_games,
+    fetched_at: Math.floor(Date.now() / 1000),
+  };
+
+  writeCachedData(data);
+  return data;
 }
 
 function safeExternalUrl(raw) {
@@ -1111,7 +1274,7 @@ export function initChessPage(container) {
       if (!currentData) {
         setViewState(
           "error",
-          "Could not reach api.morax.dev/chess right now. Chess.com or the backend proxy might be temporarily unavailable.",
+          "Could not load data from Chess.com right now. Please try again later.",
         );
       }
       if (syncMetaEl) {
