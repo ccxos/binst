@@ -109,7 +109,7 @@ export const SITE_BUTTON: SiteButtonConfig = {
   src: "/webring/oil-88x31.gif",
   canonicalUrl: "https://binst.top/",
   canonicalSrc: "https://binst.top/webring/oil-88x31.gif",
-  alt: "Morax",
+  alt: "Oil",
   width: 88,
   height: 31,
   snippet:
@@ -118,9 +118,10 @@ export const SITE_BUTTON: SiteButtonConfig = {
 
 export const SOCIAL_LINKS: IdentityLink[] = [
   {
-    label: "Nekoweb",
-    handle: NEKOWEB_CONFIG.hostname,
-    href: `https://${NEKOWEB_CONFIG.hostname}/`,
+    label: "Telegram",
+    handle: "@binst",
+    href: "https://t.me/binst",
+    relMe: true,
   },
   {
     label: "GitHub",
