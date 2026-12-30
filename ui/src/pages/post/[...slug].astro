@@ -34,7 +34,7 @@ const wordCount = (post.body ?? "").trim().split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.floor(wordCount / 130));
 
 const ogImagePath = `/blog/${post.id}/cover.jpg`;
-const siteURL = Astro.site ?? new URL("https://morax.dev");
+const siteURL = Astro.site ?? new URL("https://binst.top");
 const postURL = new URL(Astro.url.pathname, siteURL).toString();
 const ogImageURL = new URL(ogImagePath, siteURL).toString();
 
@@ -48,12 +48,12 @@ const articleJsonLd = {
     ...(updated ? { dateModified: updated } : {}),
     author: {
         "@type": "Person",
-        name: "Morax",
+        name: "Oil",
         url: new URL("/about/", siteURL).toString(),
     },
     publisher: {
         "@type": "Person",
-        name: "Morax",
+        name: "Oil",
         url: siteURL.toString(),
     },
     mainEntityOfPage: {
@@ -66,7 +66,7 @@ const articleJsonLd = {
 
 <Base
     image={ogImagePath}
-    title={`${post.data.title} | Morax`}
+    title={`${post.data.title} | Oil`}
     description={post.data.description}
     type="article"
     publishedTime={published}
