@@ -1,4 +1,10 @@
-### Emotional Consequences of Broadcast Television
+---
+title: "Emotional Consequences of Broadcast Television"
+description: "A deep dive into the Community Season 6 finale"
+date: "2026-12-30"
+tags: ["entertainment", "sitcom"]
+draft: false
+---
 
 ![community](/blog/community/cover.jpg)
 
