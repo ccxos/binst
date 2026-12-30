@@ -1,4 +1,4 @@
-export type ShelfCategory = "anime" | "movies" | "music" | "tech";
+export type ShelfCategory = "anime" | "movies" | "music" | "tech" | "sitcom";
 
 export interface ShelfItem {
   title: string;
@@ -12,44 +12,27 @@ export interface ShelfItem {
 }
 
 export const nowMeta = {
-  updated: "2026-11-28",
+  updated: "2026-12-30",
   location: "Iraq",
   summary:
-    "A living snapshot of what I'm currently focused on, listening to, watching, and tinkering with.",
+    "A bit of what I've been into lately. music, sitcom shows, projects, and random stuff.",
   focus: [
-    "Studying cybersecurity",
-    "Dabbling in C and lower-level systems programming.",
-    "Polishing morax.dev",
+    "Dabbling in C and lower level systems programming.",
+    "Polishing binst.top",
   ],
   quickStats: [
     { label: "Location", value: "Iraq" },
     { label: "Main stack", value: "TypeScript, Go, C" },
-    { label: "Studying", value: "Cybersecurity" },
   ],
 };
 
 export const shelfItems: ShelfItem[] = [
   {
-    title: "Neon Genesis: Evangelion",
-    creator: "Hideaki Anno",
-    category: "anime",
+    title: "Community",
+    creator: "Dan Harmon",
+    category: "sitcom",
     status: "watching",
-    note: "Just finished the first episode. Looks promising",
-    rating: "?/10",
-  },
-  {
-    title: "Swan Lake",
-    creator: "Pyotr Ilyich Tchaikovsky",
-    category: "music",
-    status: "on repeat",
-    note: "Don't wait for my opinion, just listen to it",
-    href: "https://www.youtube.com/watch?v=F2d_vv2w--8",
-    hrefLabel: "Listen on YouTube",
-  },
-  {
-    title: "Ghost",
-    note: "Building my own shell as a learning experience. Creative name, I know",
-    category: "tech",
-    status: "learning",
+    note: "Just finished season 4.. It really was the gas leak year.",
+    rating: "4/10",
   },
 ];
