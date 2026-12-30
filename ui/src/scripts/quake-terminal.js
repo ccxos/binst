@@ -223,7 +223,7 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
 
     if (!booted) {
       booted = true;
-      appendLine("morax-sh v1.0 - personal web terminal", "is-accent");
+      appendLine("oil-sh v1.0 - personal web terminal", "is-accent");
       appendLine(
         "Type 'help' for commands, 'neofetch' for system info, or Tab to autocomplete.",
         "is-muted",
@@ -268,18 +268,18 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
 
     const palette = getActivePalette();
     const lines = [
-      `CPU: 0 PID: 1337 Comm: rm Tainted: G        O   6.12.0-morax #1`,
-      `Hardware name: morax.dev / Cloudflare Pages + Go Fiber`,
+      `CPU: 0 PID: 1337 Comm: rm Tainted: G        O   6.12.0-binst #1`,
+      `Hardware name: binst.top / Cloudflare Pages + Go Fiber`,
       `Active theme: ${palette} (${getActiveMode()})`,
       `Call Trace:`,
       `  <TASK>`,
       `  dump_stack_lvl+0x48/0x70`,
       `  panic+0x12a/0x2f0`,
-      `  vfs_unlink_morax_blog+0x9c/0x110 [morax_fs]`,
+      `  vfs_unlink_oil_blog+0x9c/0x110 [oil_fs]`,
       `  __x64_sys_rm_rf_root+0x42/0x60`,
       `  do_syscall_64+0x5c/0x90`,
       `  </TASK>`,
-      `---[ end Kernel panic - not syncing: Attempted to kill morax.dev! ]---`,
+      `---[ end Kernel panic - not syncing: Attempted to kill binst.top! ]---`,
       ``,
     ];
     panicTrace.textContent = lines.join("\n");
@@ -323,7 +323,7 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
       });
       appendPre(lines.join("\n"));
     } catch {
-      appendLine("Unable to reach api.morax.dev right now.", "is-error");
+      appendLine("Unable to reach binst.top/api right now.", "is-error");
     }
   }
 
@@ -397,7 +397,7 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
     if (history.length > 50) history.shift();
     historyIdx = history.length;
 
-    appendLine(`visitor@morax:${formatCwd()}$ ${trimmed}`, "is-cmd");
+    appendLine(`visitor@oil:${formatCwd()}$ ${trimmed}`, "is-cmd");
 
     const parts = trimmed.split(/\s+/);
     const cmd = parts[0].toLowerCase();
@@ -422,8 +422,8 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
             "  theme [name|mode]   switch palette or light/dark mode",
             "  reactions           view discovered elemental reactions",
             "  census              show live elemental census chart",
-            "  chess               show live Chess.com ratings for 0xMorax",
-            "  date                Baghdad local time & Morax status",
+            "  chess               show live Chess.com ratings for oil-point73",
+            "  date                Baghdad local time & Oil status",
             "  whoami | fortune | cowsay <msg> | sudo <cmd> | clear | exit",
           ].join("\n"),
         );
@@ -495,13 +495,13 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
         }
         if (file === "about.txt" || file === "about") {
           appendLine(
-            "Hi, I'm Morax :3 23-year-old cybersecurity student from Iraq",
+            "Hi, I'm Oil :3 a 19y.o student from Iraq",
           );
           break;
         }
         if (file === "readme.md" || file === "readme") {
           appendLine(
-            "morax.dev: Astro static frontend + Go. There is a nice surprise when you trigger all 11 reactions ;)",
+            "binst.top: Astro static frontend + Go. There is a nice surprise when you trigger all 11 reactions ;)",
           );
           break;
         }
@@ -526,7 +526,7 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
         const mode = getActiveMode();
         appendPre(
           [
-            "    __  ___                         visitor@morax.dev",
+            "    __  ___                         visitor@binst.top",
             "   /  |/  /___  _________ __  __    -----------------",
             "  / /|_/ / __ \\/ ___/ __ `/ |/_/    Stack:     Astro 7 + Go + SQLite (Actual stack of the site)",
             " / /  / / /_/ / /  / /_/ />  <      Theme:     " +
@@ -665,7 +665,7 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
 
       case "whoami": {
         appendLine(
-          `visitor@morax.dev (uid=1337, element=${getActivePalette()})`,
+          `visitor@binst.top (uid=1337, element=${getActivePalette()})`,
         );
         break;
       }
@@ -714,7 +714,7 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
           break;
         }
         appendLine(
-          "visitor is not in the sudoers file. This incident will be reported to Morax.",
+          "visitor is not in the sudoers file. This incident will be reported to Oil.",
           "is-error",
         );
         break;
@@ -735,7 +735,7 @@ export function initQuakeTerminal({ openImmediately = false } = {}) {
 
       default: {
         appendLine(
-          `morax-sh: command not found: ${cmd}. Type 'help' to see commands.`,
+          `oil-sh: command not found: ${cmd}. Type 'help' to see commands.`,
           "is-error",
         );
       }
