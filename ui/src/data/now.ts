@@ -28,11 +28,11 @@ export const nowMeta = {
 
 export const shelfItems: ShelfItem[] = [
   {
-    title: "Community",
-    creator: "Dan Harmon",
+    title: "Brooklyn 99",
+    creator: "idk",
     category: "sitcom",
     status: "watching",
-    note: "Just finished season 4.. It really was the gas leak year.",
-    rating: "4/10",
+    note: "Just finished ep 1.. good start",
+    rating: "9/10",
   },
 ];
